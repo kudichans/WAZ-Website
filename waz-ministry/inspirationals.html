@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspirationals | W.A.Z – Watchmen At Zion Ministry</title>
+  <style>
+    /* UNIFIED W.A.Z STYLING */
+    :root { 
+      --primary: #1e3a8a; 
+      --glow: #3b82f6; 
+      --bg: #f4f6f8; 
+    }
+    
+    body { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      color: #333; 
+      line-height: 1.6;
+    }
+
+    /* HEADER & NAVIGATION */
+    header { 
+      background: var(--primary); 
+      color: #fff; 
+      padding: 30px 20px; 
+      text-align: center; 
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo { width: 90px; height: auto; margin-bottom: 10px; }
+    header h1 { margin: 0 0 20px 0; font-size: 2.2rem; }
+
+    nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    nav a { 
+      color: white !important; 
+      text-decoration: none; 
+      padding: 10px 15px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      transition: all 0.3s ease; 
+      text-transform: uppercase; 
+    }
+    nav a:hover { 
+      background: rgba(255, 255, 255, 0.15); 
+      box-shadow: 0 0 15px var(--glow); 
+    }
+
+    .container { max-width: 1100px; margin: auto; padding: 40px 20px; text-align: center; }
+
+    /* SHARE BOX */
+    .action-box {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      border: 2px dashed var(--glow);
+      margin-bottom: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .action-box h2 { color: var(--primary); margin-top: 0; }
+    
+    .cta-btn {
+      background: var(--primary);
+      color: white !important;
+      padding: 15px 35px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 20px;
+      transition: 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cta-btn:hover { background: var(--glow); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4); }
+
+    /* INSPIRATION GRID */
+    .inspiration-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+      gap: 30px; 
+      text-align: left; 
+    }
+    
+    .inspire-card { 
+      background: #fff; 
+      border-radius: 15px; 
+      overflow: hidden; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--primary);
+      transition: 0.3s; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    .inspire-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    
+    .img-container { width: 100%; height: 250px; background: #e2e8f0; overflow: hidden; }
+    .inspire-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+    .inspire-card:hover .inspire-img { transform: scale(1.05); }
+    
+    .inspire-content { padding: 25px; text-align: center; flex-grow: 1; }
+    .quote-text { font-style: italic; font-size: 1.15rem; margin-bottom: 15px; color: #1e293b; font-weight: 500; }
+    .quote-author { color: var(--primary); font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    footer { background: #111827; color: white; text-align: center; padding: 30px; margin-top: 60px; }
+
+    .menu-btn { display: none; font-size: 30px; cursor: pointer; position: absolute; right: 20px; top: 30px; color: white; }
+    @media (max-width: 768px) { 
+        .menu-btn { display: block; } 
+        nav { display: none; flex-direction: column; width: 100%; } 
+        nav.show { display: flex; } 
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <img src="images/waz-logo.png" alt="W.A.Z Logo" class="logo">
+  <h1>Watchmen At Zion</h1>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="bible-studies.html">Bible Studies</a>
+    <a href="events.html">Events</a>
+    <a href="reports.html">Reports</a>
+    <a href="devotionals.html">Devotionals</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="members.html">Members</a>
+    <a href="contact.html">Contact</a>
+    <a href="inspirationals.html">Inspiration</a>
+    <a href="community.html">Community</a>
+    <a href="admin.html">Admin</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="action-box">
+    <h2>✨ Share an Inspiration</h2>
+    <p>Has God given you a word, a verse, or a digital poster to encourage the family?</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScRu5RX61xZyXX_YRhE6QW7s9IZ18L_SBemCQiMVb98FwJ1Xg/viewform" target="_blank" class="cta-btn">
+      Tap to Post Inspiration
+    </a>
+  </div>
+
+  <h2 style="margin-bottom:30px; color: var(--primary); font-size: 2rem;">Spiritual Wall</h2>
+  <div class="inspiration-grid" id="inspirationGrid">
+    <p style="text-align:center; grid-column: 1/-1;">Opening the Zion archives...</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Watchmen At Zion Ministry — Keeping the Light Burning</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById("navMenu").classList.toggle("show"); }
+
+  const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnAzlzKue1j-_8TECFoHSuCFnsSkBsR9qowmqB4VqbZADqX-A9ENaihWZ1Xs2NfTHfSJJSMkRCK8SU/pub?gid=1844723996&single=true&output=csv";
+
+  async function loadInspirations() {
+    const grid = document.getElementById("inspirationGrid");
+    try {
+      const res = await fetch(CSV_URL, { cache: "no-store" });
+      const text = await res.text();
+      // Improved CSV parsing for quotes with commas
+      const rows = text.split(/\r?\n(?=(?:(?:[^"]*"){2})*[^"]*$)/).slice(1);
+      
+      grid.innerHTML = "";
+      let count = 0;
+
+      rows.reverse().forEach(row => {
+        if (!row.trim()) return;
+        const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+        
+        // Only show if "YES" (Column Index 4)
+        if (cols[4] && cols[4].toUpperCase() === "YES") {
+          count++;
+          
+          let imageTag = "";
+          // Check for image link in column index 3
+          if (cols[3] && cols[3].length > 10) {
+            let imgUrl = cols[3];
+            
+            // Auto-fix for Google Drive Image Links
+            if(imgUrl.includes('drive.google.com')){
+                imgUrl = imgUrl.replace('/view?usp=sharing', '').replace('file/d/', 'uc?export=view&id=').split('/view')[0];
+            }
+
+            imageTag = `
+              <div class="img-container">
+                <img src="${imgUrl}" class="inspire-img" loading="lazy" 
+                     onerror="this.parentElement.style.display='none';">
+              </div>`;
+          }
+
+          grid.innerHTML += `
+            <div class="inspire-card">
+              ${imageTag}
+              <div class="inspire-content">
+                <p class="quote-text">"${cols[1]}"</p>
+                <p class="quote-author">— ${cols[2] || "Watchmen At Zion"}</p>
+              </div>
+            </div>`;
+        }
+      });
+
+      if(count === 0) grid.innerHTML = "<p style='text-align:center; width:100%;'>The library is being updated. Check back shortly.</p>";
+    } catch (e) { grid.innerHTML = "<p>Connection error. Please refresh the page.</p>"; }
+  }
+
+  loadInspirations();
+</script>
+</body>
+</html>

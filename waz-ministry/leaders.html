@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadership 2026 | W.A.Z – Watchmen At Zion</title>
+  <style>
+    /* UNIFIED W.A.Z STYLING */
+    :root { 
+      --primary: #1e3a8a; 
+      --glow: #3b82f6; 
+      --bg: #f4f6f8; 
+    }
+    
+    body { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      color: #333; 
+    }
+
+    /* HEADER & NAVIGATION */
+    header { 
+      background: var(--primary); 
+      color: #fff; 
+      padding: 30px 20px; 
+      text-align: center; 
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo { width: 90px; height: auto; margin-bottom: 10px; }
+    header h1 { margin: 0 0 10px 0; font-size: 2.2rem; }
+    .year-tag { font-weight: bold; color: #fbbf24; text-transform: uppercase; margin-bottom: 20px; display: block; letter-spacing: 1px; font-size: 0.9rem; }
+
+    nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    nav a { 
+      color: white !important; 
+      text-decoration: none; 
+      padding: 10px 15px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      transition: all 0.3s ease; 
+      text-transform: uppercase; 
+    }
+    nav a:hover { 
+      background: rgba(255, 255, 255, 0.15); 
+      box-shadow: 0 0 15px var(--glow); 
+      transform: translateY(-2px); 
+    }
+
+    /* CONTAINER & GRID */
+    .container { max-width: 1100px; margin: auto; padding: 40px 20px; }
+    
+    .category-title { 
+      color: var(--primary);
+      border-left: 6px solid var(--primary); 
+      padding: 12px 20px; 
+      margin: 50px 0 30px; 
+      font-size: 1.8rem; 
+      background: #fff;
+      border-radius: 0 12px 12px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+      gap: 30px; 
+    }
+
+    /* LEADER CARDS */
+    .card { 
+      background: #fff; 
+      padding: 35px 20px; 
+      border-radius: 15px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06); 
+      text-align: center; 
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+      border-bottom: 4px solid transparent;
+    }
+    
+    .card:hover { 
+      transform: translateY(-10px); 
+      border-bottom: 4px solid var(--glow);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .avatar { 
+      width: 140px; 
+      height: 140px; 
+      border-radius: 50%; 
+      object-fit: cover; 
+      margin-bottom: 20px; 
+      border: 5px solid #f8fafc; 
+      transition: 0.3s;
+      background-color: #cbd5e1; /* Placeholder color if image fails */
+    }
+    
+    .card:hover .avatar { border-color: var(--glow); transform: scale(1.05); }
+
+    .name { display: block; font-size: 1.3rem; font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+    .position { font-size: 0.85rem; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+
+    footer { background: #111827; color: white; text-align: center; padding: 30px; margin-top: 60px; }
+
+    /* MOBILE MENU */
+    .menu-btn { display: none; font-size: 30px; cursor: pointer; position: absolute; right: 20px; top: 30px; color: white; }
+    @media (max-width: 768px) { 
+      .menu-btn { display: block; } 
+      nav { display: none; flex-direction: column; width: 100%; } 
+      nav.show { display: flex; } 
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <img src="images/waz-logo.png" alt="W.A.Z Logo" class="logo">
+  <h1>Watchmen At Zion</h1>
+  <span class="year-tag">Serving the Master – 2026 Leadership Team</span>
+  
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="bible-studies.html">Bible Studies</a>
+    <a href="events.html">Events</a>
+    <a href="reports.html">Reports</a>
+    <a href="devotionals.html">Devotionals</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="members.html">Members</a>
+    <a href="contact.html">Contact</a>
+    <a href="inspirationals.html">Inspiration</a>
+    <a href="community.html">Community</a>
+    <a href="admin.html">Admin</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2 class="category-title">Executive Committee</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="images/leaders/killian.jpg" class="avatar" alt="Killian Ngome" onerror="this.src='https://ui-avatars.com/api/?name=Killian+Ngome&background=1e3a8a&color=fff'">
+      <span class="name">Killian Ngome</span>
+      <span class="position">Chairperson</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/rahab.jpg" class="avatar" alt="Rahab Sidi" onerror="this.src='https://ui-avatars.com/api/?name=Rahab+Sidi&background=1e3a8a&color=fff'">
+      <span class="name">Rahab Sidi</span>
+      <span class="position">Vice Chairperson</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/vane.jpg" class="avatar" alt="Vane Bonareri" onerror="this.src='https://ui-avatars.com/api/?name=Vane+Bonareri&background=1e3a8a&color=fff'">
+      <span class="name">Vane Bonareri</span>
+      <span class="position">Secretary</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/jocelyn.jpg" class="avatar" alt="Jocelyn Moraa" onerror="this.src='https://ui-avatars.com/api/?name=Jocelyn+Moraa&background=1e3a8a&color=fff'">
+      <span class="name">Jocelyn Moraa</span>
+      <span class="position">Treasurer</span>
+    </div>
+  </div>
+
+  <h2 class="category-title">Spiritual Oversight</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="images/leaders/abigael.jpg" class="avatar" alt="Abigael Gakii" onerror="this.src='https://ui-avatars.com/api/?name=Abigael+Gakii&background=1e3a8a&color=fff'">
+      <span class="name">Abigael Gakii</span>
+      <span class="position">Spiritual Leader</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/venus.jpg" class="avatar" alt="Venus Chiboya" onerror="this.src='https://ui-avatars.com/api/?name=Venus+Chiboya&background=1e3a8a&color=fff'">
+      <span class="name">Venus Chiboya</span>
+      <span class="position">Assistant Spiritual Leader</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/betty.jpg" class="avatar" alt="Betty & Nathan" onerror="this.src='https://ui-avatars.com/api/?name=B+N&background=1e3a8a&color=fff'">
+      <span class="name">Betty Kadzo & Nathan Munga</span>
+      <span class="position">Guidance and Counselling</span>
+    </div>
+  </div>
+
+  <h2 class="category-title">Departmental Coordinators</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="images/leaders/joseph.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Joseph+Tunje&background=1e3a8a&color=fff'">
+      <span class="name">Joseph Tunje</span>
+      <span class="position">Communication</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/festus.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Festus+Mbaji&background=1e3a8a&color=fff'">
+      <span class="name">Festus Mbaji</span>
+      <span class="position">Asst. Communication</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/reuben.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Reuben+Baraka&background=1e3a8a&color=fff'">
+      <span class="name">Reuben Baraka</span>
+      <span class="position">Music Coordinator</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/mary.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Mary+Kadzo&background=1e3a8a&color=fff'">
+      <span class="name">Mary Kadzo</span>
+      <span class="position">Asst. Music Coordinator</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/mark.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Mark+Masha&background=1e3a8a&color=fff'">
+      <span class="name">Mark Masha</span>
+      <span class="position">Hospitality</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/tumaini.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Joyce+Tumaini&background=1e3a8a&color=fff'">
+      <span class="name">Joyce Tumaini</span>
+      <span class="position">Asst. Hospitality</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/jesse.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Jesse+Ndoro&background=1e3a8a&color=fff'">
+      <span class="name">Jesse Ndoro</span>
+      <span class="position">Sports & Recreation</span>
+    </div>
+    <div class="card">
+      <img src="images/leaders/job.jpg" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Job+Oluoch&background=1e3a8a&color=fff'">
+      <span class="name">Job Oluoch</span>
+      <span class="position">Health Coordinator</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Watchmen At Zion Ministry — Dedicated to the Glory of God</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>

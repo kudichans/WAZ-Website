@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonies | W.A.Z – Watchmen At Zion</title>
+  <style>
+    /* UNIFIED W.A.Z STYLING */
+    :root { 
+      --primary: #1e3a8a; 
+      --glow: #3b82f6; 
+      --bg: #f4f6f8; 
+      --spiritual: #8b5cf6;
+    }
+    
+    body { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      color: #333; 
+      line-height: 1.6;
+    }
+
+    header { 
+      background: var(--primary); 
+      color: #fff; 
+      padding: 30px 20px; 
+      text-align: center; 
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo { width: 90px; height: auto; margin-bottom: 10px; }
+    header h1 { margin: 0 0 10px 0; font-size: 2.2rem; }
+
+    nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+    nav a { 
+      color: white !important; 
+      text-decoration: none; 
+      padding: 10px 15px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      transition: all 0.3s ease; 
+      text-transform: uppercase; 
+    }
+    nav a:hover { 
+      background: rgba(255, 255, 255, 0.15); 
+      box-shadow: 0 0 15px var(--glow); 
+      transform: translateY(-2px); 
+    }
+
+    .container { max-width: 850px; margin: auto; padding: 40px 20px; }
+
+    /* CALL TO ACTION */
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary), var(--spiritual));
+      color: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 50px;
+      box-shadow: 0 10px 30px rgba(30, 58, 138, 0.2);
+    }
+    .cta-box h3 { font-size: 1.8rem; margin: 0 0 10px 0; }
+    
+    .cta-btn {
+      display: inline-block;
+      background: white;
+      color: var(--primary);
+      padding: 14px 30px;
+      border-radius: 35px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cta-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,255,255,0.4); }
+
+    /* TESTIMONY CARDS */
+    .testimony-card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      position: relative;
+      border-top: 5px solid var(--glow);
+    }
+    
+    /* Decorative Quote Icon */
+    .testimony-card::before {
+      content: "“";
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 5rem;
+      color: #f1f5f9;
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimony-text {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #1e293b;
+      margin-bottom: 25px;
+      display: block;
+      white-space: pre-wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .testimony-author {
+      display: block;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+      text-align: right;
+    }
+    .author-date { font-weight: normal; color: #64748b; font-size: 0.9rem; margin-left: 10px; }
+
+    .interaction-zone {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 20px;
+      margin-top: 10px;
+    }
+
+    footer { background: #111827; color: white; text-align: center; padding: 40px 20px; margin-top: 60px; }
+
+    /* MOBILE MENU */
+    .menu-btn { display: none; font-size: 30px; cursor: pointer; position: absolute; right: 20px; top: 30px; color: white; }
+    @media (max-width: 768px) { 
+      .menu-btn { display: block; } 
+      nav { display: none; flex-direction: column; width: 100%; } 
+      nav.show { display: flex; } 
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <img src="images/waz-logo.png" alt="W.A.Z Logo" class="logo">
+  <h1>Watchmen At Zion</h1>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="bible-studies.html">Bible Studies</a>
+    <a href="events.html">Events</a>
+    <a href="reports.html">Reports</a>
+    <a href="devotionals.html">Devotionals</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="members.html">Members</a>
+    <a href="contact.html">Contact</a>
+    <a href="inspirationals.html">Inspiration</a>
+    <a href="community.html">Community</a>
+    <a href="admin.html">Admin</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<main class="container">
+    <div class="cta-box">
+        <h3>Praise Reports</h3>
+        <p><em>"And they overcame him by the blood of the Lamb and by the word of their testimony."</em></p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6u968x0CUXUzymv3BZWrTf_fzBSyWDu02cg106gtYK9H5qg/viewform" target="_blank" class="cta-btn">Submit My Testimony</a>
+    </div>
+
+    <div id="testimonyDisplay">
+        <p style="text-align: center; color: #666; font-style: italic;">Gathering the clouds of witnesses...</p>
+    </div>
+</main>
+
+<footer>
+  <p>© 2026 Watchmen At Zion Ministry — Declaring the Goodness of God</p>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById("navMenu").classList.toggle("show");
+    }
+
+    const DISQUS_SHORTNAME = "waz-ministry"; 
+    const TESTIMONY_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTnRMX7QKNMg2ofQfyw141BVRBcaHieH8nBXHhtu3ts9DTDqGDTKl5FBGZrUVPziLNUgD5CTkY6AOaT/pub?gid=517502513&single=true&output=csv";
+
+    async function loadTestimonies() {
+        const display = document.getElementById("testimonyDisplay");
+        try {
+            const response = await fetch(TESTIMONY_CSV, { cache: "no-store" });
+            const data = await response.text();
+            
+            // Splits rows while respecting line breaks inside quoted fields
+            const rows = data.split(/\r?\n(?=(?:(?:[^"]*"){2})*[^"]*$)/).slice(1);
+
+            let html = "";
+            let approvedCount = 0;
+
+            rows.reverse().forEach((row, index) => {
+                if (!row.trim()) return;
+
+                const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+
+                // Checks for "YES" in approval columns
+                const isApproved = (cols[5] || cols[6] || "").toUpperCase() === "YES";
+
+                if (isApproved) {
+                    approvedCount++;
+                    const author = cols[1] || "Anonymous Member";
+                    const story = cols[2] || "";
+                    const date = cols[3] || "";
+                    const uniqueId = "testimony_" + index;
+
+                    html += `
+                        <div class="testimony-card">
+                            <span class="testimony-text">${story}</span>
+                            <span class="testimony-author">${author} <span class="author-date">— ${date}</span></span>
+                            
+                            <div class="interaction-zone">
+                                <div id="disqus_thread_${index}">
+                                    <button class="cta-btn" style="font-size:12px; padding:8px 20px; background:#f8fafc; color:#1e3a8a; border:1px solid #e2e8f0;" 
+                                        onclick="loadComments(${index}, '${uniqueId}', '${author.replace(/'/g, "\\'")}')">
+                                        🙏 Amen & Replies
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            display.innerHTML = approvedCount > 0 ? html : "<p style='text-align:center;'>Waiting for the first approved testimony!</p>";
+        } catch (e) {
+            display.innerHTML = "<p style='text-align:center;'>Unable to load live feed. Please refresh.</p>";
+        }
+    }
+
+    function loadComments(index, id, author) {
+        var d = document, s = d.createElement('script');
+        s.src = 'https://' + DISQUS_SHORTNAME + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        
+        window.disqus_config = function () {
+            this.page.url = window.location.href.split('#')[0] + "#" + id;
+            this.page.identifier = id;
+            this.page.title = author + "'s Testimony";
+        };
+
+        const threadContainer = document.getElementById('disqus_thread_' + index);
+        threadContainer.innerHTML = '<div id="disqus_thread"></div>';
+        (d.head || d.body).appendChild(s);
+    }
+
+    loadTestimonies();
+</script>
+</body>
+</html>

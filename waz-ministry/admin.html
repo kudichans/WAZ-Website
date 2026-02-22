@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | W.A.Z – Watchmen At Zion</title>
+  <style>
+    /* UNIFIED W.A.Z STYLING */
+    :root { 
+      --primary: #1e3a8a; 
+      --glow: #3b82f6; 
+      --bg: #f4f6f8; 
+      --admin-gold: #fbbf24;
+      --spiritual: #8b5cf6;
+    }
+    
+    body { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      color: #333; 
+      line-height: 1.6;
+    }
+
+    /* HEADER & NAV (Same as other pages) */
+    header { 
+      background: var(--primary); 
+      color: #fff; 
+      padding: 30px 20px; 
+      text-align: center; 
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo { width: 90px; height: auto; margin-bottom: 10px; }
+    header h1 { margin: 0 0 10px 0; font-size: 2.2rem; }
+
+    nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+    nav a { 
+      color: white !important; 
+      text-decoration: none; 
+      padding: 10px 15px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      transition: all 0.3s ease; 
+      text-transform: uppercase; 
+    }
+    nav a:hover { 
+      background: rgba(255, 255, 255, 0.15); 
+      box-shadow: 0 0 15px var(--glow); 
+      transform: translateY(-2px); 
+    }
+
+    /* LOGIN GATE (Overlay style) */
+    #login-gate { 
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .login-box input {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      font-size: 1.1rem;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    /* DASHBOARD CONTENT */
+    .container { max-width: 1100px; margin: auto; padding: 40px 20px; display: none; }
+
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+      gap: 25px; 
+      margin-top: 30px;
+    }
+    
+    .admin-card { 
+      background: white; 
+      padding: 30px; 
+      border-radius: 15px; 
+      text-align: center; 
+      transition: 0.3s; 
+      border-top: 6px solid var(--admin-gold); 
+      cursor: pointer; 
+      text-decoration: none; 
+      color: var(--primary); 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    .admin-card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1); 
+    }
+    
+    .icon { font-size: 45px; margin-bottom: 15px; }
+
+    /* PORTALS */
+    .portal-box { 
+      display: none; 
+      margin-top: 40px; 
+      border-radius: 15px; 
+      overflow: hidden; 
+      background: white; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid #ddd;
+    }
+    .portal-header { background: var(--primary); color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+
+    .btn-action {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    footer { background: #111827; color: white; text-align: center; padding: 40px 20px; margin-top: 60px; }
+
+    /* MOBILE MENU */
+    .menu-btn { display: none; font-size: 30px; cursor: pointer; position: absolute; right: 20px; top: 30px; color: white; }
+    @media (max-width: 768px) { 
+      .menu-btn { display: block; } 
+      nav { display: none; flex-direction: column; width: 100%; } 
+      nav.show { display: flex; } 
+    }
+  </style>
+</head>
+<body>
+
+<div id="login-gate">
+  <div class="login-box">
+    <img src="images/waz-logo.png" alt="W.A.Z" style="width: 80px; margin-bottom: 15px;">
+    <h2 style="color: var(--primary); margin: 0 0 15px 0;">Admin Portal</h2>
+    <input type="text" id="adminName" placeholder="Your Name">
+    <input type="password" id="passkey" placeholder="Passcode">
+    <button class="btn-action" onclick="checkPass()">Unlock Command Center</button>
+  </div>
+</div>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <img src="images/waz-logo.png" alt="W.A.Z Logo" class="logo">
+  <h1>Watchmen At Zion</h1>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="bible-studies.html">Bible Studies</a>
+    <a href="events.html">Events</a>
+    <a href="reports.html">Reports</a>
+    <a href="devotionals.html">Devotionals</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="members.html">Members</a>
+    <a href="contact.html">Contact</a>
+    <a href="inspirationals.html">Inspiration</a>
+    <a href="community.html">Community</a>
+    <a href="admin.html">Admin</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<main class="container" id="admin-content">
+  <div style="text-align: center; margin-bottom: 40px;">
+    <h2 style="color: var(--primary); margin-bottom: 5px;">Command Center</h2>
+    <p style="color: #666; font-style: italic;">Welcome, <span id="displayName">Admin</span></p>
+  </div>
+
+  <div class="grid">
+    <div class="admin-card" onclick="togglePortal('study-portal')">
+      <span class="icon">📜</span>
+      <h3>Bible Studies</h3>
+      <p>Post new teachings and study materials.</p>
+    </div>
+
+    <div class="admin-card" onclick="togglePortal('event-portal')">
+      <span class="icon">📅</span>
+      <h3>Ministry events</h3>
+      <p>Schedule upcoming activities and gatherings.</p>
+    </div>
+
+    <div class="admin-card" onclick="togglePortal('report-portal')">
+      <span class="icon">📈</span>
+      <h3>Mission reports</h3>
+      <p>Upload official records and milestones.</p>
+    </div>
+
+    <a href="https://docs.google.com/spreadsheets/d/1pnb0NY1Zf0yXzeabOzPJ695p891TNPmryi_QTWxcZZw/edit" target="_blank" class="admin-card">
+      <span class="icon">📊</span>
+      <h3>Live Database</h3>
+      <p>Directly manage all records via Sheets.</p>
+    </a>
+  </div>
+
+  <div id="study-portal" class="portal-box">
+    <div class="portal-header">
+      <span>📖 Upload Bible Study</span>
+      <button onclick="togglePortal('study-portal')" style="background:red; color:white; border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">Close ✖</button>
+    </div>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfLFs4TQiWmt2sLbV40Rc7NNPZGPhNft6OIrVGvXQ0ovqfAWw/viewform?embedded=true" width="100%" height="800" frameborder="0">Loading...</iframe>
+  </div>
+
+  <div id="event-portal" class="portal-box">
+    <div class="portal-header">
+      <span>🗓️ New Ministry Event</span>
+      <button onclick="togglePortal('event-portal')" style="background:red; color:white; border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">Close ✖</button>
+    </div>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdjUU_sIz7k6AAdekVKTbDedyHfrFjM8sDBkfnHaC1WQh9csA/viewform?embedded=true" width="100%" height="800" frameborder="0">Loading...</iframe>
+  </div>
+
+  <div id="report-portal" class="portal-box">
+    <div class="portal-header">
+      <span>📝 Submit Mission Report</span>
+      <button onclick="togglePortal('report-portal')" style="background:red; color:white; border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">Close ✖</button>
+    </div>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeYwvWNWV9njziHCq-KV0Ou56awZCWDO-2HP6JjmwQ5Vca0ww/viewform?embedded=true" width="100%" height="800" frameborder="0">Loading...</iframe>
+  </div>
+
+  <div style="text-align: center; margin-top: 40px;">
+    <button class="btn-action" style="width: auto; background: #666;" onclick="location.reload()">🔒 Secure Logout</button>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Watchmen At Zion Ministry — Admin Secure Access</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+
+  function checkPass() {
+    const pass = document.getElementById("passkey").value;
+    const user = document.getElementById("adminName").value;
+    
+    if (pass === "Zion2026") {
+      document.getElementById("displayName").innerText = user || "Admin";
+      document.getElementById("login-gate").style.display = "none";
+      document.getElementById("admin-content").style.display = "block";
+    } else {
+      alert("Invalid Passcode.");
+    }
+  }
+
+  function togglePortal(id) {
+    const portal = document.getElementById(id);
+    document.querySelectorAll('.portal-box').forEach(p => { if(p.id !== id) p.style.display = 'none'; });
+    portal.style.display = (portal.style.display === "none" || portal.style.display === "") ? "block" : "none";
+    if(portal.style.display === "block") portal.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.getElementById("passkey").addEventListener("keyup", (e) => { if(e.key === "Enter") checkPass(); });
+</script>
+
+</body>
+</html>

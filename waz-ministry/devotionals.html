@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devotionals | W.A.Z – Watchmen At Zion Ministry</title>
+  <style>
+    /* UNIFIED W.A.Z STYLING */
+    :root { 
+      --primary: #1e3a8a; 
+      --glow: #3b82f6; 
+      --bg: #f4f6f8; 
+    }
+    
+    body { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      color: #333; 
+      line-height: 1.6;
+    }
+
+    /* HEADER & LOGO SECTION */
+    header { 
+      background: var(--primary); 
+      color: #fff; 
+      padding: 30px 20px; 
+      text-align: center; 
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo { width: 90px; height: auto; margin-bottom: 10px; }
+    header h1 { margin: 0 0 20px 0; font-size: 2.2rem; }
+
+    /* NAVIGATION */
+    nav { 
+      display: flex; 
+      justify-content: center; 
+      gap: 10px; 
+      flex-wrap: wrap; 
+    }
+
+    nav a { 
+      color: white !important; 
+      text-decoration: none; 
+      padding: 10px 15px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      transition: all 0.3s ease; 
+      text-transform: uppercase; 
+    }
+
+    nav a:hover { 
+      background: rgba(255, 255, 255, 0.15); 
+      box-shadow: 0 0 15px var(--glow); 
+    }
+
+    /* CONTAINER */
+    .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+
+    /* DEVOTIONAL CARDS (Standardized to White Cards) */
+    .devotional-card { 
+      background: #fff; 
+      border-radius: 12px; 
+      padding: 30px; 
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06); 
+      border-top: 4px solid var(--primary); 
+    }
+
+    .devotional-title { 
+      color: var(--primary); 
+      margin: 0 0 10px 0; 
+      font-size: 1.8rem; 
+      text-align: center; 
+    }
+
+    .devotional-meta { 
+      font-size: 0.9rem; 
+      color: #64748b; 
+      text-align: center; 
+      margin-bottom: 20px; 
+      border-bottom: 1px solid #eee; 
+      padding-bottom: 15px; 
+    }
+    
+    /* THE DOCUMENT WINDOW */
+    .doc-frame { 
+      width: 100%; 
+      height: 600px; 
+      border-radius: 8px; 
+      border: 1px solid #ddd; 
+      background: white; 
+    }
+
+    /* ACTION BOX (Form Section) */
+    .action-box { 
+      background: #fff; 
+      padding: 30px; 
+      border-radius: 12px; 
+      border: 2px dashed var(--glow); 
+      margin-top: 50px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .menu-btn { 
+      display: none; 
+      font-size: 30px; 
+      cursor: pointer; 
+      position: absolute; 
+      right: 20px; 
+      top: 30px; 
+      color: white; 
+    }
+    
+    @media (max-width: 768px) { 
+      .menu-btn { display: block; } 
+      nav { display: none; flex-direction: column; width: 100%; } 
+      nav.show { display: flex; } 
+    }
+
+    footer { background: #111827; color: white; text-align: center; padding: 30px; margin-top: 60px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <img src="images/waz-logo.png" alt="W.A.Z Logo" class="logo">
+  <h1>Watchmen At Zion</h1>
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="bible-studies.html">Bible Studies</a>
+    <a href="events.html">Events</a>
+    <a href="reports.html">Reports</a>
+    <a href="devotionals.html">Devotionals</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="members.html">Members</a>
+    <a href="contact.html">Contact</a>
+    <a href="inspirationals.html">Inspiration</a>
+    <a href="community.html">Community</a>
+    <a href="admin.html">Admin</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2 style="text-align:center; margin-bottom:10px; color: var(--primary); font-size: 2.2rem;">Daily Reflections</h2>
+  <p style="text-align: center; color: #64748b; margin-bottom: 40px;">Deepen your walk with Christ through our community-led devotionals.</p>
+  
+  <div id="devotionalList">
+    <p style="text-align:center; color: #64748b;">Opening the Word...</p>
+  </div>
+
+  <div class="action-box">
+    <h2 style="text-align:center; color: var(--primary); margin-bottom: 20px;">✍️ Submit a Devotional</h2>
+    <p style="text-align: center; color: #64748b; margin-bottom: 25px;">Have an inspired word? Share it with the W.A.Z family below.</p>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdJPT_giEpmpgfIZeXt3-e_AZDk2YdQasIsXd-M7iRHTjtu2g/viewform?embedded=true" width="100%" height="700" frameborder="0">Loading…</iframe>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Watchmen At Zion Ministry</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById("navMenu").classList.toggle("show"); }
+
+  const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTEo7Ot0Tqp1_kORR2vdjJRCUgkvDIZsJ54wPijpTlciIGEruDx-1COpHWPbinOiJ7iWJfq0cVrOhWj/pub?gid=836022166&single=true&output=csv";
+
+  async function loadDevotionals() {
+    const list = document.getElementById("devotionalList");
+    try {
+      const res = await fetch(CSV_URL, { cache: "no-store" });
+      const text = await res.text();
+      // Regex to handle CSV rows with commas inside quotes
+      const rows = text.split(/\r?\n(?=(?:(?:[^"]*"){2})*[^"]*$)/).slice(1);
+      
+      list.innerHTML = "";
+      let count = 0;
+
+      rows.reverse().forEach(row => {
+        if (!row.trim()) return;
+        const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+        
+        // Ensure "YES" to publish is checked (Column Index 5)
+        if (cols[5] && cols[5].toUpperCase() === "YES") {
+          count++;
+          let contentHtml = "";
+
+          // Check if link is a Google Doc (Column Index 3)
+          if (cols[3] && cols[3].includes("docs.google.com")) {
+            let cleanLink = cols[3].split('/edit')[0].split('/view')[0] + "/pub?embedded=true";
+            contentHtml = `<iframe src="${cleanLink}" class="doc-frame"></iframe>`;
+          } else {
+            contentHtml = `<div style="padding:20px; background:#f8fafc; border-radius:8px; border: 1px solid #e2e8f0;">${cols[3] || "No content provided."}</div>`;
+          }
+
+          list.innerHTML += `
+            <div class="devotional-card">
+              <h3 class="devotional-title">${cols[1]}</h3>
+              <div class="devotional-meta">📅 Published: ${cols[4]} | ✍️ By: ${cols[2]}</div>
+              ${contentHtml}
+            </div>`;
+        }
+      });
+      if(count === 0) list.innerHTML = "<p style='text-align:center; color: #64748b;'>The library is being updated. Check back shortly.</p>";
+    } catch (e) { 
+      console.error(e);
+      list.innerHTML = "<p style='text-align:center; color: red;'>Error connecting to the Zion vault. Please refresh.</p>"; 
+    }
+  }
+  loadDevotionals();
+</script>
+</body>
+</html>

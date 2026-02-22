@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Studies | W.A.Z – Watchmen At Zion</title>
+  <style>
+    /* UNIFIED W.A.Z STYLING */
+    :root { 
+      --primary: #1e3a8a; 
+      --glow: #3b82f6; 
+      --bg: #f4f6f8; 
+    }
+    
+    body { 
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      color: #333; 
+    }
+
+    /* HEADER & LOGO SECTION */
+    header { 
+      background: var(--primary); 
+      color: #fff; 
+      padding: 30px 20px; 
+      text-align: center; 
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      width: 90px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    header h1 { 
+      margin: 0 0 20px 0; 
+      font-size: 2.2rem; 
+    }
+
+    /* NAVIGATION */
+    nav { 
+      display: flex; 
+      justify-content: center; 
+      gap: 10px; 
+      flex-wrap: wrap; 
+    }
+
+    nav a { 
+      color: white !important; 
+      text-decoration: none; 
+      padding: 10px 15px; 
+      font-weight: bold; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      transition: all 0.3s ease; 
+      text-transform: uppercase; 
+    }
+
+    nav a:hover { 
+      background: rgba(255, 255, 255, 0.15); 
+      box-shadow: 0 0 15px var(--glow); 
+    }
+
+    /* CONTENT CONTAINER */
+    .container { 
+      max-width: 1100px; 
+      margin: auto; 
+      padding: 40px 20px; 
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .page-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* DYNAMIC STUDY GRID */
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    /* UPDATED CARD DESIGN TO MATCH ABOUT PAGE */
+    .study-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .study-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .study-title {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin: 0 0 10px 0;
+    }
+
+    .study-meta {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 15px;
+    }
+
+    .verse-box {
+      font-style: italic;
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid var(--glow);
+      margin-bottom: 20px;
+      color: #475569;
+    }
+
+    .btn-open {
+      text-align: center;
+      background: var(--primary);
+      padding: 12px;
+      border-radius: 8px;
+      color: white !important;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn-open:hover {
+      background: var(--glow);
+    }
+
+    footer { 
+      background: #111827; 
+      color: white; 
+      text-align: center; 
+      padding: 40px 20px; 
+      margin-top: 60px; 
+    }
+
+    .menu-btn { display: none; font-size: 30px; cursor: pointer; position: absolute; right: 20px; top: 30px; color: white; }
+
+    @media (max-width: 768px) { 
+      .menu-btn { display: block; } 
+      nav { display: none; flex-direction: column; width: 100%; } 
+      nav.show { display: flex; } 
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <img src="images/waz-logo.png" class="logo" alt="W.A.Z Logo">
+  <h1>Watchmen At Zion</h1>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="bible-studies.html">Bible Studies</a>
+    <a href="events.html">Events</a>
+    <a href="reports.html">Reports</a>
+    <a href="devotionals.html">Devotionals</a>
+    <a href="testimonies.html">Testimonies</a>
+    <a href="leaders.html">Leaders</a>
+    <a href="members.html">Members</a>
+    <a href="contact.html">Contact</a>
+    <a href="inspirationals.html">Inspiration</a>
+    <a href="community.html">Community</a>
+    <a href="admin.html">Admin</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="page-title">
+    <h2>Bible Study Library</h2>
+    <p>Exploring the depths of Scripture for modern times.</p>
+  </div>
+
+  <div class="study-grid" id="studyGrid">
+    <p style="text-align: center; color: #64748b;">Connecting to the Zion Library...</p>
+  </div>
+</main>
+
+<footer>
+  <p><strong>Watchmen At Zion Ministry (W.A.Z)</strong></p>
+  <p>
+    Email: <a href="mailto:watchmenatzionministrywazministrywaz@gmail.com" style="color:#93c5fd;">watchmenatzionministrywazministrywaz@gmail.com</a><br>
+    WhatsApp: <a href="https://wa.me/254110533445" style="color:#93c5fd;">0110 533 445</a>
+  </p>
+  <p>© 2026 Watchmen At Zion Ministry</p>
+</footer>
+
+<script type="text/javascript">
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("show");
+  }
+
+  const URL = `https://docs.google.com/spreadsheets/d/e/2PACX-1vTUm9iBJP77oLSPvkM3_PPBxNi2rI9rwV6cD2QsnXrEeSEvbD3C52TX51U33-aIamHMh-W3k-PfYuE5/pub?output=csv`;
+
+  async function loadLibrary() {
+    const grid = document.getElementById("studyGrid");
+    
+    try {
+      const response = await fetch(URL);
+      if (!response.ok) throw new Error('Network response was not ok');
+      
+      const data = await response.text();
+      const rows = data.split('\n').slice(1); 
+      
+      let htmlContent = "";
+
+      rows.forEach(row => {
+        const columns = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+        
+        if (columns.length >= 3) {
+          const title = columns[1]?.replace(/"/g, "").trim();
+          const link  = columns[2]?.replace(/"/g, "").trim();
+          const date  = columns[3]?.replace(/"/g, "").trim();
+          const verse = columns[4]?.replace(/"/g, "").trim() || "Scripture Reference TBD";
+
+          if (title && link && link.startsWith("http")) {
+            htmlContent += `
+              <div class="study-card">
+                <div>
+                  <h3 class="study-title">${title}</h3>
+                  <p class="study-meta">Shared: ${date}</p>
+                  <div class="verse-box">"${verse}"</div>
+                </div>
+                <a href="${link}" target="_blank" class="btn-open">📖 View Study Document</a>
+              </div>`;
+          }
+        }
+      });
+
+      grid.innerHTML = htmlContent || "<p>The library is currently being updated. Check back shortly!</p>";
+
+    } catch (error) {
+      console.error("Vault Error:", error);
+      grid.innerHTML = "<p style='color:red;'>Connection Error: Make sure the Google Sheet is 'Published to the Web'.</p>";
+    }
+  }
+
+  loadLibrary();
+</script>
+
+</body>
+</html>

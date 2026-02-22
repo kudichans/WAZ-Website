@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #111;
+<script>
+function toggleMenu() {
+  document.querySelector('nav').classList.toggle('show');
+}
+</script>
+
+}
+
+header {
+  background: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+<div class="hamburger" onclick="toggleMenu()">
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+}
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="bible-studies.html">Bible Studies</a>
+  <a href="events.html">Events</a>
+  <a href="reports.html">Reports</a>
+  <a href="members.html">Members</a>
+  <a href="leaders.html">Leaders</a>
+  <a href="admin.html">Admin</a>
+  <a href="devotionals.html">Devotionals</a>
+  <a href="inspirationals.html">Inspirationals</a>
+  <a href="testimonies.html">Testimonies</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  width:95%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+}
+
+footer {
+  background: #111827;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  margin: 0 15px;
+  padding: 5px 0;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    text-align: center;
+    background: #1e3a8a;
+    width: 100%;
+  }
+  nav.show {
+    display: flex;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
